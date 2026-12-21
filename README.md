@@ -2,7 +2,7 @@
 
 > 把 [codexradar.com](https://codexradar.com) 的实时模型智商数据，封装成标准 **MCP（Model Context Protocol）服务器**，让 MaiBot、Claude Desktop、Cursor 等 AI 助手能随时回答——**"现在哪个模型最聪明？该换哪个档？有没有降智？"**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-green.svg)
 
 ---
@@ -185,4 +185,6 @@ venv/bin/pytest -q
 
 ## 📄 License
 
-[MIT](LICENSE) © 2026 MorphieEndless
+[MITNC-1.0](LICENSE) © 2026 MorphieEndless
+
+自本次变更起，本项目的原创内容采用 [MITNC-1.0](LICENSE)（MIT + No Claude）许可。此前按 MIT 授予的权利仍然有效。第三方内容沿用各自的许可条款。
