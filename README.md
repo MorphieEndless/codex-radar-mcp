@@ -2,7 +2,7 @@
 
 > 把 [codexradar.com](https://codexradar.com) 的实时模型智商数据，封装成标准 **MCP（Model Context Protocol）服务器**，让 MaiBot、Codex、Cursor、RikkaHub 等 AI 助手能随时回答——**"现在哪个模型最聪明？该换哪个档？有没有降智？"**
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE) [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-green.svg)
 
 ---
