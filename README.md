@@ -1,6 +1,6 @@
 # 📡 Codex Radar MCP
 
-> 把 [codexradar.com](https://codexradar.com) 的实时模型智商数据，封装成标准 **MCP（Model Context Protocol）服务器**，让 MaiBot、Claude Desktop、Cursor 等 AI 助手能随时回答——**"现在哪个模型最聪明？该换哪个档？有没有降智？"**
+> 把 [codexradar.com](https://codexradar.com) 的实时模型智商数据，封装成标准 **MCP（Model Context Protocol）服务器**，让 MaiBot、Codex、Cursor、RikkaHub 等 AI 助手能随时回答——**"现在哪个模型最聪明？该换哪个档？有没有降智？"**
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-green.svg)
@@ -26,7 +26,7 @@ codexradar.com（公开 JSON 接口，约 5 分钟刷新）
 codex-radar-mcp（FastMCP · Streamable HTTP · 0.0.0.0:8765/mcp）
         │ 120s 本地缓存 / 中文档位对照 / 数据清洗
         ▼
-MCP 客户端（MaiBot · Claude Desktop · Cursor · 任意 MCP Client）
+MCP 客户端（MaiBot · Codex CLI · OpenCode · Cursor · 其他支持 Streamable HTTP 的客户端）
 ```
 
 ---
@@ -60,18 +60,35 @@ venv/bin/pip install -r requirements.txt
 
 ### 4. 接入 MCP 客户端
 
-以 **Claude Desktop** 为例（`claude_desktop_config.json`）：
+以下示例假设服务和客户端运行在同一台机器上。若调整过 `CODEX_RADAR_PORT`，请同步修改 URL 中的端口。
+
+**Codex CLI**（Streamable HTTP）
+
+```bash
+codex mcp add codex-radar --url http://127.0.0.1:8765/mcp
+codex mcp get codex-radar
+```
+
+也可以直接编辑 `~/.codex/config.toml`。两种配置方式任选一种。
+
+```toml
+[mcp_servers.codex-radar]
+url = "http://127.0.0.1:8765/mcp"
+```
+
+**Cursor**（`.cursor/mcp.json`）
 
 ```json
 {
   "mcpServers": {
     "codex-radar": {
-      "url": "http://127.0.0.1:8765/mcp",
-      "transport": "streamable_http"
+      "url": "http://127.0.0.1:8765/mcp"
     }
   }
 }
 ```
+
+已有配置时，将 `codex-radar` 合并到现有的 `mcpServers` 对象中。重新加载客户端后，确认工具列表中有 `get_radar_insights`。
 
 ### 5. 试试看
 
